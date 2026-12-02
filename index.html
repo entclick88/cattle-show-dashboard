@@ -1,88 +1,83 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cattle Show | ตารางคะแนนสะสม</title>
-<meta property="og:title" content="Cattle Show | ตารางคะแนนสะสม 2569–2570"><meta property="og:description" content="ติดตามอันดับ Show Bull / Show Cow และ Showmanship"><meta property="og:type" content="website"><meta property="og:url" content="https://entclick88.github.io/cattle-show-dashboard/"><meta name="description" content="ติดตามอันดับและคะแนนสะสม Cattle Show ฤดูกาล 2569–2570">
+<title>Cattle Show | อันดับการแข่งขัน</title>
+<meta property="og:title" content="Cattle Show | อันดับการแข่งขัน 2569–2570"><meta property="og:description" content="ติดตามอันดับ Show Bull / Show Cow และ Showmanship"><meta property="og:type" content="website"><meta property="og:url" content="https://entclick88.github.io/cattle-show-dashboard/"><meta name="description" content="ติดตามอันดับการแข่งขัน Cattle Show ฤดูกาล 2569–2570">
 <style>
-:root{color-scheme:light;--ink:#172d25;--muted:#52675e;--line:#d9e3da;--green:#235846;--gold:#f7d484;--paper:#f4f6f0}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.55 system-ui,sans-serif;color:var(--ink)}header{background:#142f25;color:white;border-bottom:5px solid var(--gold)}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}header .wrap{padding:49px 0 42px}header p{margin:0;color:#dee9de}header .season{color:var(--gold);font-weight:700;letter-spacing:.14em}h1{font-size:clamp(2.55rem,8vw,5.3rem);line-height:1;margin:12px 0 14px;letter-spacing:-.06em}main{padding:25px 0 48px}.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}nav{display:flex;gap:6px;flex-wrap:wrap}button{font:inherit;font-weight:650;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 13px;cursor:pointer;background:white}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:disabled{opacity:.55;cursor:wait}button:focus-visible{outline:3px solid #a76d14;outline-offset:3px}
-#status,#note{color:var(--muted);font-size:.9rem;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{min-width:0;background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.card h2{font-size:1.03rem;margin:0 0 10px;letter-spacing:.035em}table{width:100%;border-collapse:collapse;text-align:left}th{font-size:.77rem;color:var(--muted);font-weight:650}td,th{padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}td:first-child,th:first-child{width:48px}td:last-child,th:last-child{text-align:right;white-space:nowrap}td:last-child{font-weight:750;color:var(--green)}td:nth-child(2){overflow-wrap:anywhere}.farm{display:block;color:var(--muted);font-size:.78rem}.leader{background:#faf2dd}#note{margin-top:14px}[hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}header .wrap{padding:34px 0 29px}}
+:root{color-scheme:light;--ink:#1d332a;--muted:#52675e;--green:#214d3d;--paper:#f4f3eb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(1060px,calc(100% - 32px));margin:auto}
+header{background:radial-gradient(ellipse at 88% 5%,#356552,transparent 60%),#132e24;color:#fff;border-bottom:4px solid #e1b968}
+header .wrap{padding:clamp(28px,6vw,58px) 0}header p{margin:0;color:#f4d48f;font-weight:650}h1{font-size:clamp(2.7rem,9vw,5.7rem);line-height:1;letter-spacing:-.055em;margin:8px 0 12px}header .subtitle{color:#e0ebe3;font-weight:500}
+main{padding:20px 0 44px}.toolbar{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
+nav{display:flex;flex-wrap:wrap;gap:6px}button{border:1px solid #c7d5cb;border-radius:99px;padding:8px 14px;background:white;color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:focus-visible{outline:3px solid #986616;outline-offset:3px}
+#status,#note{color:var(--muted);font-size:.87rem;margin:0}#note{margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{min-width:0;background:#fff;border:1px solid #dce3d9;border-radius:18px;padding:18px;box-shadow:0 4px 14px #1535270a}
+.card h2{font-size:clamp(.9rem,2vw,1.08rem);letter-spacing:.035em;margin:0 0 16px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;list-style:none;padding:0;margin:0}
+.place{min-width:0;text-align:center;display:grid;grid-template-rows:100px auto;grid-row:1;grid-column:var(--position);gap:8px}
+.rank{align-self:end;height:var(--height);display:grid;place-items:center;border-radius:10px 10px 3px 3px;background:var(--medal);color:var(--medal-ink);font-size:1.8rem;font-weight:800}
+.place[data-rank="1"]{--position:2;--height:100%;--medal:#f2cf82;--medal-ink:#493005}
+.place[data-rank="2"]{--position:1;--height:74%;--medal:#dce4eb;--medal-ink:#263b50}
+.place[data-rank="3"]{--position:3;--height:53%;--medal:#ebc7ae;--medal-ink:#582f1c}
+.name{display:block;font-size:clamp(.72rem,1.6vw,.88rem);font-weight:700;overflow-wrap:anywhere}
+@media(max-width:670px){.grid{grid-template-columns:1fr}.card{padding:14px}.place{grid-template-rows:84px auto}}
 </style></head><body>
-<header><div class="wrap"><p class="season">ฤดูกาล 2569–2570</p><h1>Cattle Show</h1><p>อันดับและคะแนนสะสมประจำฤดูกาล</p></div></header>
-<main class="wrap"><div class="toolbar"><nav aria-label="ประเภทการแข่งขัน"><button type="button" data-tab="cattle" aria-pressed="true">Show Bull / Show Cow</button><button type="button" data-tab="showmanship" aria-pressed="false">Showmanship</button></nav><button type="button" id="refresh" hidden>อัปเดตคะแนน</button></div>
-<p id="status" role="status">กำลังโหลดคะแนน…</p><section id="groups" class="grid" aria-label="ตารางคะแนน"></section><p id="note" hidden>รุ่น Junior และ Senior แสดงเฉพาะอันดับและคะแนน</p></main>
+<header><div class="wrap"><p>ฤดูกาล 2569–2570</p><h1>Cattle Show</h1><p class="subtitle">อันดับการแข่งขัน</p></div></header>
+<main class="wrap">
+  <div class="toolbar">
+    <nav aria-label="ประเภทการแข่งขัน">
+      <button type="button" data-tab="cattle" aria-pressed="true">Show Bull / Show Cow</button>
+      <button type="button" data-tab="showmanship" aria-pressed="false">Showmanship</button>
+    </nav>
+    <p id="status"></p>
+  </div>
+  <section id="groups" class="grid" aria-label="กราฟอันดับการแข่งขัน"></section>
+  <p id="note" hidden>รุ่น Junior และ Senior แสดงเฉพาะอันดับ</p>
+</main>
 <script>
-const snapshot = {"cattle":[{"label":"RED BULL OF THE YEAR","entries":[{"rank":1,"score":16,"name":"MR. PF 195","farm":"ปียะพงษ์ฟาร์ม นครสวรรค์"},{"rank":2,"score":10,"name":"MR.DSV RICK 67","farm":"PBF ปั้นบุญฟาร์ม"},{"rank":3,"score":10,"name":"YZ CHOO NAM OF MADDOX 1/470","farm":"BM Ranch KoMon"}]},{"label":"GRAY BULL OF THE YEAR","entries":[{"rank":1,"score":20,"name":"MR.POWER KPN 65","farm":"กาญจนบุรี"},{"rank":2,"score":8,"name":"DG MRUNICRON 175/7","farm":"DG RANCH กำแพงเพชร"},{"rank":3,"score":8,"name":"MR. UN MARK JUNIOR 94/1","farm":"UN สนันฟาร์ม อุทัยราช"}]},{"label":"RED FEMALE OF THE YEAR","entries":[{"rank":1,"score":20,"name":"MS.EVE PUB G 20/3","farm":"EVE RANCH สุพรรณบุรี"},{"rank":2,"score":8,"name":"DG MS.LADY ROSE 142/6","farm":"DG RANCH กำแพงเพชร"},{"rank":3,"score":8,"name":"MISS DIMOND ROLLS ROYCE 999/1","farm":"UD RANCH อุดรธานี"}]},{"label":"GRAY FEMALE OF THE YEAR","entries":[{"rank":1,"score":16,"name":"MISS. J.S VENUS 47/1","farm":"J.S จันทร์สุวรรณฟาร์ม สุพรรณบุรี"},{"rank":2,"score":10,"name":"DG MS.LADY POLLED KALINA 139/6 (P)","farm":"DG RANCH กำแพงเพชร"},{"rank":3,"score":10,"name":"DG MS.LADY POLLED CRYSTAL 111/5 (P)","farm":"DG RANCH กำแพงเพชร"}]}],"showmanship":[{"label":"JUNIOR","entries":[{"rank":1,"score":16,"name":"","farm":""},{"rank":2,"score":10,"name":"","farm":""},{"rank":3,"score":10,"name":"","farm":""}]},{"label":"SENIOR","entries":[{"rank":1,"score":19,"name":"","farm":""},{"rank":2,"score":19,"name":"","farm":""},{"rank":3,"score":16,"name":"","farm":""}]},{"label":"OPEN","entries":[{"rank":1,"score":18,"name":"คุณณัฐณิชา โพธิ์ทอง (18)","farm":""},{"rank":2,"score":10,"name":"คุณพงศ์ธร ประจวบมอญ (10)","farm":""},{"rank":3,"score":9,"name":"นายธีรพล รัตนปัญญา (9)","farm":""}]}],"fetchedAt":"2026-12-02T03:02:49.461Z"};
-const status = document.querySelector('#status');
+const standings = {"cattle":[{"label":"RED BULL OF THE YEAR","entries":[{"rank":1,"name":"MR. PF 195"},{"rank":2,"name":"MR.DSV RICK 67"},{"rank":3,"name":"YZ CHOO NAM OF MADDOX 1/470"}]},{"label":"GRAY BULL OF THE YEAR","entries":[{"rank":1,"name":"MR.POWER KPN 65"},{"rank":2,"name":"DG MRUNICRON 175/7"},{"rank":3,"name":"MR. UN MARK JUNIOR 94/1"}]},{"label":"RED FEMALE OF THE YEAR","entries":[{"rank":1,"name":"MS.EVE PUB G 20/3"},{"rank":2,"name":"DG MS.LADY ROSE 142/6"},{"rank":3,"name":"MISS DIMOND ROLLS ROYCE 999/1"}]},{"label":"GRAY FEMALE OF THE YEAR","entries":[{"rank":1,"name":"MISS. J.S VENUS 47/1"},{"rank":2,"name":"DG MS.LADY POLLED KALINA 139/6 (P)"},{"rank":3,"name":"DG MS.LADY POLLED CRYSTAL 111/5 (P)"}]}],"showmanship":[{"label":"JUNIOR","entries":[{"rank":1,"name":""},{"rank":2,"name":""},{"rank":3,"name":""}]},{"label":"SENIOR","entries":[{"rank":1,"name":""},{"rank":2,"name":""},{"rank":3,"name":""}]},{"label":"OPEN","entries":[{"rank":1,"name":"คุณณัฐณิชา โพธิ์ทอง"},{"rank":2,"name":"คุณพงศ์ธร ประจวบมอญ"},{"rank":3,"name":"นายธีรพล รัตนปัญญา"}]}],"fetchedAt":"2026-12-02T03:02:49.461Z"};
 const groups = document.querySelector('#groups');
-const refresh = document.querySelector('#refresh');
 const buttons = [...document.querySelectorAll('[data-tab]')];
-let selected = 'cattle';
-let standings;
+const note = document.querySelector('#note');
+
 function element(tag, content, className) {
   const node = document.createElement(tag);
-  if (content) node.textContent = content;
+  if (content !== undefined) node.textContent = content;
   if (className) node.className = className;
   return node;
 }
-function render() {
-  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.tab === selected));
-  document.querySelector('#note').hidden = selected !== 'showmanship' || !standings;
-  if (!standings) return;
-  const cards = standings[selected].map((group) => {
-    const card = element('article', '', 'card');
-    const table = element('table');
-    table.setAttribute('aria-label', group.label);
-    const head = table.createTHead().insertRow();
-    for (const label of ['อันดับ', selected === 'cattle' ? 'ชื่อโค / ฟาร์ม' : 'ผู้เข้าแข่งขัน', 'คะแนน']) {
-      const heading = element('th', label);
-      heading.scope = 'col';
-      head.append(heading);
+
+function render(category) {
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', String(button.dataset.tab === category));
+  }
+  note.hidden = category !== 'showmanship';
+  const cards = standings[category].map((group) => {
+    const card = element('article', undefined, 'card');
+    const podium = element('ol', undefined, 'podium');
+    podium.setAttribute('role', 'list');
+    podium.setAttribute('aria-label', 'อันดับ ' + group.label);
+    for (const {rank, name} of group.entries) {
+      if (rank < 1 || rank > 3) continue;
+      const place = element('li', undefined, 'place');
+      place.value = rank;
+      place.dataset.rank = rank;
+      const bar = element('span', rank, 'rank');
+      bar.setAttribute('aria-label', 'อันดับ ' + rank);
+      place.append(bar);
+      if (name) place.append(element('span', name, 'name'));
+      podium.append(place);
     }
-    const body = table.createTBody();
-    for (const entry of group.entries) {
-      const row = body.insertRow();
-      if (entry.rank === 1) row.className = 'leader';
-      row.insertCell().textContent = entry.rank;
-      const identity = row.insertCell();
-      identity.textContent = entry.name || '—';
-      if (entry.farm) identity.append(element('span', entry.farm, 'farm'));
-      row.insertCell().textContent = entry.score;
-    }
-    card.append(element('h2', group.label), table);
+    card.append(element('h2', group.label), podium);
     return card;
   });
-  groups.replaceChildren(...(cards.length ? cards : [element('p', 'ยังไม่มีคะแนนในประเภทนี้')]));
+  groups.replaceChildren(...cards);
 }
-function display(data) {
-  standings = data;
-  render();
-  const date = new Intl.DateTimeFormat('th-TH', {
-    dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Bangkok'
-  }).format(new Date(data.fetchedAt));
-  status.textContent = (snapshot ? 'คะแนนจากชีต ณ ' : 'อ่านจากชีตล่าสุด ') + date + ' น.';
-  refresh.disabled = Boolean(snapshot);
-}
-function load() {
-  if (refresh.disabled) return;
-  refresh.disabled = true;
-  status.textContent = 'กำลังโหลดคะแนน…';
-  google.script.run.withSuccessHandler(display).withFailureHandler(() => {
-    status.textContent = standings ? 'อัปเดตไม่สำเร็จ กำลังแสดงคะแนนที่อ่านได้ครั้งก่อน' : 'โหลดคะแนนไม่สำเร็จ กรุณากดอัปเดตคะแนนอีกครั้ง';
-    refresh.disabled = false;
-  }).getStandings();
-}
-for (const button of buttons) button.addEventListener('click', () => {
-  selected = button.dataset.tab;
-  render();
-});
-refresh.addEventListener('click', load);
-if (snapshot) display(snapshot);
-else if (globalThis.google?.script?.run) {
-  load();
-  setInterval(() => { if (!document.hidden) load(); }, 120000);
-} else {
-  refresh.disabled = true;
-  status.textContent = 'เปิดหน้านี้ผ่าน Google Apps Script เพื่ออ่านคะแนนจากชีต';
-}
-</script></body></html>
 
+const date = new Intl.DateTimeFormat('th-TH', {dateStyle: 'medium', timeZone: 'Asia/Bangkok'});
+document.querySelector('#status').textContent = 'ข้อมูล ณ ' + date.format(new Date(standings.fetchedAt));
+for (const button of buttons) button.addEventListener('click', () => render(button.dataset.tab));
+render('cattle');
+</script></body></html>
