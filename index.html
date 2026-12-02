@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cattle Show | อันดับการแข่งขัน</title>
-<meta property="og:title" content="Cattle Show | อันดับการแข่งขัน 2569–2570"><meta property="og:description" content="ติดตามอันดับ Show Bull / Show Cow และ Showmanship"><meta property="og:type" content="website"><meta property="og:url" content="https://entclick88.github.io/cattle-show-dashboard/"><meta name="description" content="ติดตามอันดับการแข่งขัน Cattle Show ฤดูกาล 2569–2570">
+<title>Cattle Show | คะแนนสะสม</title>
+<meta property="og:title" content="Cattle Show | คะแนนสะสม 2569–2570"><meta property="og:description" content="ติดตามคะแนนสะสม Showmanship และ Show Bull / Show Cow"><meta property="og:type" content="website"><meta property="og:url" content="https://entclick88.github.io/cattle-show-dashboard/"><meta name="description" content="ติดตามคะแนนสะสม Cattle Show ฤดูกาล 2569–2570">
 <style>
 :root{color-scheme:light;--ink:#1d332a;--muted:#52675e;--green:#214d3d;--paper:#f4f3eb}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
@@ -11,36 +11,37 @@ header .wrap{padding:clamp(28px,6vw,58px) 0}header p{margin:0;color:#f4d48f;font
 main{padding:20px 0 44px}.toolbar{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
 nav{display:flex;flex-wrap:wrap;gap:6px}button{border:1px solid #c7d5cb;border-radius:99px;padding:8px 14px;background:white;color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
 button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}button:focus-visible{outline:3px solid #986616;outline-offset:3px}
-#status,#note{color:var(--muted);font-size:.87rem;margin:0}#note{margin-top:14px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{min-width:0;background:#fff;border:1px solid #dce3d9;border-radius:18px;padding:18px;box-shadow:0 4px 14px #1535270a}
-.card h2{font-size:clamp(.9rem,2vw,1.08rem);letter-spacing:.035em;margin:0 0 16px}
-.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;list-style:none;padding:0;margin:0}
-.place{min-width:0;text-align:center;display:grid;grid-template-rows:100px auto;grid-row:1;grid-column:var(--position);gap:8px}
-.rank{align-self:end;height:var(--height);display:grid;place-items:center;border-radius:10px 10px 3px 3px;background:var(--medal);color:var(--medal-ink);font-size:1.8rem;font-weight:800}
-.place[data-rank="1"]{--position:2;--height:100%;--medal:#f2cf82;--medal-ink:#493005}
-.place[data-rank="2"]{--position:1;--height:74%;--medal:#dce4eb;--medal-ink:#263b50}
-.place[data-rank="3"]{--position:3;--height:53%;--medal:#ebc7ae;--medal-ink:#582f1c}
-.name{display:block;font-size:clamp(.72rem,1.6vw,.88rem);font-weight:700;overflow-wrap:anywhere}
-@media(max-width:670px){.grid{grid-template-columns:1fr}.card{padding:14px}.place{grid-template-rows:84px auto}}
+#status{color:var(--muted);font-size:.87rem;margin:0}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{min-width:0;background:#fff;border:1px solid #dce3d9;border-radius:18px;padding:20px;box-shadow:0 4px 14px #1535270a}
+.card h2{font-size:clamp(.95rem,2vw,1.13rem);letter-spacing:.025em;margin:0 0 12px}
+.axis{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted);margin:0 0 5px;font-variant-numeric:tabular-nums}
+.axis-title{font-size:.8rem;color:var(--muted);margin:0 0 8px}
+.chart{list-style:none;padding:0;margin:0;display:grid;gap:13px}.label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-weight:650;font-size:.91rem;margin-bottom:4px;overflow-wrap:anywhere}
+.score{font-variant-numeric:tabular-nums;color:#214d3d;white-space:nowrap;font-weight:800}
+.track{height:11px;border-radius:99px;background:repeating-linear-gradient(to right,transparent 0 calc(25% - 1px),#cddbd1 calc(25% - 1px) 25%),#edf2ed;overflow:hidden}
+.bar{height:100%;border-radius:99px;background:linear-gradient(90deg,#245541,#43876a)}.chart li:first-child .bar{background:linear-gradient(90deg,#9d6726,#d4a34e)}
+.empty{margin:0;padding:18px 12px;border-radius:10px;background:#f4f6f0;color:var(--muted);font-size:.91rem}
+@media(max-width:670px){.grid{grid-template-columns:1fr}.card{padding:16px}}
 </style></head><body>
-<header><div class="wrap"><p>ฤดูกาล 2569–2570</p><h1>Cattle Show</h1><p class="subtitle">อันดับการแข่งขัน</p></div></header>
+<header><div class="wrap"><p>ฤดูกาล 2569–2570</p><h1>Cattle Show</h1><p class="subtitle">คะแนนสะสม</p></div></header>
 <main class="wrap">
   <div class="toolbar">
     <nav aria-label="ประเภทการแข่งขัน">
-      <button type="button" data-tab="cattle" aria-pressed="true">Show Bull / Show Cow</button>
-      <button type="button" data-tab="showmanship" aria-pressed="false">Showmanship</button>
+      <button type="button" data-tab="showmanship" aria-pressed="true">Showmanship · คะแนนคน</button>
+      <button type="button" data-tab="cattle" aria-pressed="false">Show Bull / Show Cow · คะแนนโค</button>
     </nav>
     <p id="status"></p>
   </div>
-  <section id="groups" class="grid" aria-label="กราฟอันดับการแข่งขัน"></section>
-  <p id="note" hidden>รุ่น Junior และ Senior แสดงเฉพาะอันดับ</p>
+  <section id="groups" class="grid" aria-label="กราฟคะแนนสะสม"></section>
 </main>
 <script>
-const standings = {"cattle":[{"label":"RED BULL OF THE YEAR","entries":[{"rank":1,"name":"MR. PF 195"},{"rank":2,"name":"MR.DSV RICK 67"},{"rank":3,"name":"YZ CHOO NAM OF MADDOX 1/470"}]},{"label":"GRAY BULL OF THE YEAR","entries":[{"rank":1,"name":"MR.POWER KPN 65"},{"rank":2,"name":"DG MRUNICRON 175/7"},{"rank":3,"name":"MR. UN MARK JUNIOR 94/1"}]},{"label":"RED FEMALE OF THE YEAR","entries":[{"rank":1,"name":"MS.EVE PUB G 20/3"},{"rank":2,"name":"DG MS.LADY ROSE 142/6"},{"rank":3,"name":"MISS DIMOND ROLLS ROYCE 999/1"}]},{"label":"GRAY FEMALE OF THE YEAR","entries":[{"rank":1,"name":"MISS. J.S VENUS 47/1"},{"rank":2,"name":"DG MS.LADY POLLED KALINA 139/6 (P)"},{"rank":3,"name":"DG MS.LADY POLLED CRYSTAL 111/5 (P)"}]}],"showmanship":[{"label":"JUNIOR","entries":[{"rank":1,"name":""},{"rank":2,"name":""},{"rank":3,"name":""}]},{"label":"SENIOR","entries":[{"rank":1,"name":""},{"rank":2,"name":""},{"rank":3,"name":""}]},{"label":"OPEN","entries":[{"rank":1,"name":"คุณณัฐณิชา โพธิ์ทอง"},{"rank":2,"name":"คุณพงศ์ธร ประจวบมอญ"},{"rank":3,"name":"นายธีรพล รัตนปัญญา"}]}],"fetchedAt":"2026-12-02T03:02:49.461Z"};
+const standings = {"showmanship":[{"label":"JUNIOR","entries":[]},{"label":"SENIOR","entries":[{"name":"ด.ช.ศิริวัฒน์ สุขแม้น","score":19},{"name":"ด.ช.นิกิต้า โอคแลดนิโคฟ","score":19},{"name":"ด.ญ.พฤกษา ด่านกระโทก","score":16}]},{"label":"OPEN","entries":[{"name":"คุณณัฐณิชา โพธิ์ทอง","score":18},{"name":"คุณพงศ์ธร ประจวบมอญ","score":10},{"name":"นายธีรพล รัตนปัญญา","score":9}]}],"cattle":[{"label":"RED BULL OF THE YEAR","entries":[{"name":"MR. PF 195","score":16},{"name":"MR.DSV RICK 67","score":10},{"name":"YZ CHOO NAM OF MADDOX 1/470","score":10}]},{"label":"GRAY BULL OF THE YEAR","entries":[{"name":"MR.POWER KPN 65","score":20},{"name":"DG MRUNICRON 175/7","score":8},{"name":"MR. UN MARK JUNIOR 94/1","score":8}]},{"label":"RED FEMALE OF THE YEAR","entries":[{"name":"MS.EVE PUB G 20/3","score":20},{"name":"DG MS.LADY ROSE 142/6","score":8},{"name":"MISS DIMOND ROLLS ROYCE 999/1","score":8}]},{"label":"GRAY FEMALE OF THE YEAR","entries":[{"name":"MISS. J.S VENUS 47/1","score":16},{"name":"DG MS.LADY POLLED KALINA 139/6 (P)","score":10},{"name":"DG MS.LADY POLLED CRYSTAL 111/5 (P)","score":10}]}],"fetchedAt":"2026-12-02T03:26:04.342Z"};
 const groups = document.querySelector('#groups');
 const buttons = [...document.querySelectorAll('[data-tab]')];
-const note = document.querySelector('#note');
+const scale = Math.max(4, Math.ceil(Math.max(0, ...['showmanship','cattle'].flatMap(key =>
+  standings[key].flatMap(group => group.entries.map(entry => entry.score)))) / 4) * 4);
 
 function element(tag, content, className) {
   const node = document.createElement(tag);
@@ -53,31 +54,41 @@ function render(category) {
   for (const button of buttons) {
     button.setAttribute('aria-pressed', String(button.dataset.tab === category));
   }
-  note.hidden = category !== 'showmanship';
+
   const cards = standings[category].map((group) => {
     const card = element('article', undefined, 'card');
-    const podium = element('ol', undefined, 'podium');
-    podium.setAttribute('role', 'list');
-    podium.setAttribute('aria-label', 'อันดับ ' + group.label);
-    for (const {rank, name} of group.entries) {
-      if (rank < 1 || rank > 3) continue;
-      const place = element('li', undefined, 'place');
-      place.value = rank;
-      place.dataset.rank = rank;
-      const bar = element('span', rank, 'rank');
-      bar.setAttribute('aria-label', 'อันดับ ' + rank);
-      place.append(bar);
-      if (name) place.append(element('span', name, 'name'));
-      podium.append(place);
+    card.append(element('h2', group.label));
+    if (!group.entries.length) {
+      card.append(element('p', 'ยังไม่มีชื่อและคะแนนสะสมในชีต', 'empty'));
+      return card;
     }
-    card.append(element('h2', group.label), podium);
+    const axis = element('div', undefined, 'axis');
+    axis.setAttribute('aria-hidden', 'true');
+    for (let tick = 0; tick <= 4; tick++) axis.append(element('span', tick * scale / 4));
+
+    const chart = element('ul', undefined, 'chart');
+    chart.setAttribute('role', 'list');
+    chart.setAttribute('aria-label', 'คะแนนสะสม ' + group.label);
+    for (const {name, score} of group.entries) {
+      const item = element('li');
+      const label = element('div', undefined, 'label');
+      label.append(element('span', name), element('span', score + ' คะแนน', 'score'));
+      const track = element('div', undefined, 'track');
+      track.setAttribute('aria-hidden', 'true');
+      const bar = element('div', undefined, 'bar');
+      bar.style.width = (100 * score / scale) + '%';
+      track.append(bar);
+      item.append(label, track);
+      chart.append(item);
+    }
+    card.append(element('p', 'คะแนนสะสม', 'axis-title'), axis, chart);
     return card;
   });
   groups.replaceChildren(...cards);
 }
 
 const date = new Intl.DateTimeFormat('th-TH', {dateStyle: 'medium', timeZone: 'Asia/Bangkok'});
-document.querySelector('#status').textContent = 'ข้อมูล ณ ' + date.format(new Date(standings.fetchedAt));
+document.querySelector('#status').textContent = 'ข้อมูลจากชีต ณ ' + date.format(new Date(standings.fetchedAt));
 for (const button of buttons) button.addEventListener('click', () => render(button.dataset.tab));
-render('cattle');
+render('showmanship');
 </script></body></html>
