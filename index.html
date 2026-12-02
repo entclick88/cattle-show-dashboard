@@ -117,7 +117,7 @@ async function refreshScores() {
     }
     standings = data;
     render(selected);
-    setStatus('อ่านจากชีตล่าสุด ');
+    statusText.textContent = '';
   } catch {
     setStatus('โหลดคะแนนสดไม่สำเร็จ · ข้อมูลล่าสุดที่มี ณ ');
   } finally {
@@ -125,7 +125,6 @@ async function refreshScores() {
   }
 }
 
-setStatus('ข้อมูลจากชีต ณ ');
 for (const button of buttons) button.addEventListener('click', () => render(button.dataset.tab));
 render('showmanship');
 refreshScores();
