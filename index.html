@@ -73,7 +73,8 @@ function render(category) {
     const chart = element('ul', undefined, 'chart');
     chart.setAttribute('role', 'list');
     chart.setAttribute('aria-label', 'คะแนนสะสม ' + group.label);
-    for (const {name, score} of group.entries) {
+    const rankedEntries = [...group.entries].sort((first, second) => second.score - first.score);
+    for (const {name, score} of rankedEntries) {
       const item = element('li');
       const label = element('div', undefined, 'label');
       label.append(element('span', name), element('span', score + ' คะแนน', 'score'));
