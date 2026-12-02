@@ -37,10 +37,11 @@ button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:
   <section id="groups" class="grid" aria-label="กราฟคะแนนสะสม"></section>
 </main>
 <script>
-const standings = {"showmanship":[{"label":"JUNIOR","entries":[]},{"label":"SENIOR","entries":[{"name":"ด.ช.ศิริวัฒน์ สุขแม้น","score":19},{"name":"ด.ช.นิกิต้า โอคแลดนิโคฟ","score":19},{"name":"ด.ญ.พฤกษา ด่านกระโทก","score":16}]},{"label":"OPEN","entries":[{"name":"คุณณัฐณิชา โพธิ์ทอง","score":18},{"name":"คุณพงศ์ธร ประจวบมอญ","score":10},{"name":"นายธีรพล รัตนปัญญา","score":9}]}],"cattle":[{"label":"RED BULL OF THE YEAR","entries":[{"name":"MR. PF 195","score":16},{"name":"MR.DSV RICK 67","score":10},{"name":"YZ CHOO NAM OF MADDOX 1/470","score":10}]},{"label":"GRAY BULL OF THE YEAR","entries":[{"name":"MR.POWER KPN 65","score":20},{"name":"DG MRUNICRON 175/7","score":8},{"name":"MR. UN MARK JUNIOR 94/1","score":8}]},{"label":"RED FEMALE OF THE YEAR","entries":[{"name":"MS.EVE PUB G 20/3","score":20},{"name":"DG MS.LADY ROSE 142/6","score":8},{"name":"MISS DIMOND ROLLS ROYCE 999/1","score":8}]},{"label":"GRAY FEMALE OF THE YEAR","entries":[{"name":"MISS. J.S VENUS 47/1","score":16},{"name":"DG MS.LADY POLLED KALINA 139/6 (P)","score":10},{"name":"DG MS.LADY POLLED CRYSTAL 111/5 (P)","score":10}]}],"fetchedAt":"2026-12-02T03:26:04.342Z"};
+let standings = {"showmanship":[{"label":"JUNIOR","entries":[]},{"label":"SENIOR","entries":[{"name":"ด.ช.ศิริวัฒน์ สุขแม้น","score":19},{"name":"ด.ช.นิกิต้า โอคแลดนิโคฟ","score":19},{"name":"ด.ญ.พฤกษา ด่านกระโทก","score":16}]},{"label":"OPEN","entries":[{"name":"คุณณัฐณิชา โพธิ์ทอง","score":18},{"name":"คุณพงศ์ธร ประจวบมอญ","score":10},{"name":"นายธีรพล รัตนปัญญา","score":9}]}],"cattle":[{"label":"RED BULL OF THE YEAR","entries":[{"name":"MR. PF 195","score":16},{"name":"MR.DSV RICK 67","score":10},{"name":"YZ CHOO NAM OF MADDOX 1/470","score":10}]},{"label":"GRAY BULL OF THE YEAR","entries":[{"name":"MR.POWER KPN 65","score":20},{"name":"DG MRUNICRON 175/7","score":8},{"name":"MR. UN MARK JUNIOR 94/1","score":8}]},{"label":"RED FEMALE OF THE YEAR","entries":[{"name":"MS.EVE PUB G 20/3","score":20},{"name":"DG MS.LADY ROSE 142/6","score":8},{"name":"MISS DIMOND ROLLS ROYCE 999/1","score":8}]},{"label":"GRAY FEMALE OF THE YEAR","entries":[{"name":"MISS. J.S VENUS 47/1","score":16},{"name":"DG MS.LADY POLLED KALINA 139/6 (P)","score":10},{"name":"DG MS.LADY POLLED CRYSTAL 111/5 (P)","score":10}]}],"fetchedAt":"2026-12-02T03:26:04.342Z"};
 const groups = document.querySelector('#groups');
 const buttons = [...document.querySelectorAll('[data-tab]')];
-const scale = Math.max(4, Math.ceil(Math.max(0, ...['showmanship','cattle'].flatMap(key =>
+let selected = 'showmanship';
+const scoreScale = () => Math.max(4, Math.ceil(Math.max(0, ...['showmanship','cattle'].flatMap(key =>
   standings[key].flatMap(group => group.entries.map(entry => entry.score)))) / 4) * 4);
 
 function element(tag, content, className) {
@@ -51,6 +52,8 @@ function element(tag, content, className) {
 }
 
 function render(category) {
+  selected = category;
+  const scale = scoreScale();
   for (const button of buttons) {
     button.setAttribute('aria-pressed', String(button.dataset.tab === category));
   }
@@ -89,7 +92,40 @@ function render(category) {
 }
 
 const date = new Intl.DateTimeFormat('th-TH', {dateStyle: 'medium', timeZone: 'Asia/Bangkok'});
-document.querySelector('#status').textContent = 'ข้อมูลจากชีต ณ ' + date.format(new Date(standings.fetchedAt));
+const statusText = document.querySelector('#status');
+const endpoint = 'https://script.google.com/macros/s/AKfycbxr9S1HWsnrFlSorVWDlaXcNe1POLmnxlsYxPePNXgVYvOTZw_UXH3h6wn5WxfoJo1j/exec?view=scores';
+let refreshing = false;
+
+function setStatus(prefix) {
+  statusText.textContent = prefix + date.format(new Date(standings.fetchedAt));
+}
+
+async function refreshScores() {
+  if (refreshing) return;
+  refreshing = true;
+  try {
+    const response = await fetch(endpoint, {credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(15000)});
+    if (!response.ok) throw new Error('Scores unavailable');
+    const data = await response.json();
+    const validGroup = group => typeof group?.label === 'string' && Array.isArray(group.entries) &&
+      group.entries.every(entry => typeof entry?.name === 'string' && Number.isFinite(entry.score) && entry.score >= 0);
+    if (!Number.isFinite(Date.parse(data?.fetchedAt)) ||
+      !['showmanship', 'cattle'].every(key => Array.isArray(data[key]) && data[key].every(validGroup))) {
+      throw new Error('Invalid scores');
+    }
+    standings = data;
+    render(selected);
+    setStatus('อ่านจากชีตล่าสุด ');
+  } catch {
+    setStatus('โหลดคะแนนสดไม่สำเร็จ · ข้อมูลล่าสุดที่มี ณ ');
+  } finally {
+    refreshing = false;
+  }
+}
+
+setStatus('ข้อมูลจากชีต ณ ');
 for (const button of buttons) button.addEventListener('click', () => render(button.dataset.tab));
 render('showmanship');
+refreshScores();
+setInterval(() => { if (!document.hidden) refreshScores(); }, 120000);
 </script></body></html>
