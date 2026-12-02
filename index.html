@@ -7,7 +7,8 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 .wrap{width:min(1060px,calc(100% - 32px));margin:auto}
 header{background:radial-gradient(ellipse at 88% 5%,#245d9d,transparent 60%),#102b50;color:#fff;border-bottom:4px solid #75c8ff}
-header .wrap{padding:clamp(16px,3vw,30px) 0}h1{font-size:clamp(2.15rem,6vw,3.75rem);line-height:1.05;letter-spacing:-.055em;margin:0}
+header .wrap{padding:clamp(12px,2.5vw,24px) 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{position:relative;width:clamp(78px,16vw,116px);aspect-ratio:1.6;flex:none;overflow:hidden;border-radius:8px;background:#fff}.brand img{position:absolute;width:200%;height:auto;max-width:none;left:50%;top:50%;transform:translate(-49.3%,-50.4%)}h1{font-size:clamp(2.15rem,6vw,3.75rem);line-height:1.05;letter-spacing:-.055em;margin:0}
 main{padding:20px 0 44px}.toolbar{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin-bottom:16px}
 nav{display:flex;flex-wrap:wrap;gap:6px}button{border:1px solid #bfd5ea;border-radius:99px;padding:8px 14px;background:white;color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
 button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}button:focus-visible{outline:3px solid #176cc0;outline-offset:3px}
@@ -25,7 +26,7 @@ button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:
 .empty{margin:0;padding:18px 12px;border-radius:10px;background:#edf6ff;color:var(--muted);font-size:.91rem}
 @media(max-width:670px){.grid{grid-template-columns:1fr}.card{padding:16px}}
 </style></head><body>
-<header><div class="wrap"><h1>Cattle Show</h1></div></header>
+<header><div class="wrap"><h1>Cattle Show</h1><span class="brand"><img src="bbfa.png" width="2000" height="1414" alt="BBFA" ></span></div></header>
 <main class="wrap">
   <div class="toolbar">
     <nav aria-label="ประเภทการแข่งขัน">
