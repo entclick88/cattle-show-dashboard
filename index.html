@@ -55,7 +55,8 @@ function render(category) {
     button.setAttribute('aria-pressed', String(button.dataset.tab === category));
   }
 
-  const cards = standings[category].map((group) => {
+  const visibleGroups = standings[category].filter((group) => group.entries.length || group.label.toUpperCase() !== 'JUNIOR');
+  const cards = visibleGroups.map((group) => {
     const card = element('article', undefined, 'card');
     card.append(element('h2', group.label));
     if (!group.entries.length) {
